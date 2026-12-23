@@ -3,8 +3,8 @@ import { VisitorProvider } from "@/context/visitor-context";
 
 export default function WorkspaceLayout({ children }) {
   return (
-    <VisitorProvider>
-      <AppShell>{children}</AppShell>
-    </VisitorProvider>
+    <AppShell>
+      <VisitorProvider>{children}</VisitorProvider>
+    </AppShell>
   );
 }

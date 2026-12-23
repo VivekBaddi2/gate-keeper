@@ -1,21 +1,44 @@
 "use client";
 
-import { createContext, useContext, useRef, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+} from "react";
 import { v4 as uuidv4 } from "uuid";
-import { visitors as sampleVisitors } from "@/data/visitor-samples";
+import {
+  getServerVisitorRecordsSnapshot,
+  getVisitorRecordsSnapshot,
+  initializeVisitorRecords,
+  replaceVisitorRecords,
+  subscribeToVisitorRecords,
+} from "@/lib/visitor-storage";
 
 const VisitorContext = createContext(null);
 
 export function VisitorProvider({ children }) {
-  const [visitors, setVisitors] = useState(sampleVisitors);
-  const visitorsRef = useRef(sampleVisitors);
+  const visitors = useSyncExternalStore(
+    subscribeToVisitorRecords,
+    getVisitorRecordsSnapshot,
+    getServerVisitorRecordsSnapshot,
+  );
+  const isLoaded = visitors !== null;
+  const currentVisitors = visitors ?? [];
+
+  useEffect(() => {
+    initializeVisitorRecords();
+  }, []);
 
   function commitVisitors(nextVisitors) {
-    visitorsRef.current = nextVisitors;
-    setVisitors(nextVisitors);
+    replaceVisitorRecords(nextVisitors);
   }
 
   function addVisitor(formValues) {
+    if (!isLoaded) {
+      return { success: false, message: "Visitor records are still loading." };
+    }
+
     const visitor = {
       ...formValues,
       id: uuidv4(),
@@ -24,16 +47,36 @@ export function VisitorProvider({ children }) {
       status: "pending",
     };
 
-    commitVisitors([visitor, ...visitorsRef.current]);
-    return visitor;
+    commitVisitors([visitor, ...getVisitorRecordsSnapshot()]);
+    return { success: true, visitor };
+  }
+
+  function updateVisitor(visitorId, updates) {
+    const visitor = getVisitorRecordsSnapshot()?.find((item) => item.id === visitorId);
+
+    if (!visitor) {
+      return { success: false, message: "Visitor record could not be found." };
+    }
+
+    const updatedVisitor = { ...visitor, ...updates };
+    const nextVisitors = getVisitorRecordsSnapshot().map((item) =>
+      item.id === visitorId ? updatedVisitor : item,
+    );
+
+    commitVisitors(nextVisitors);
+    return { success: true, visitor: updatedVisitor };
   }
 
   function resolveApproval(visitorId, decision) {
+    if (!isLoaded) {
+      return { success: false, message: "Visitor records are still loading." };
+    }
+
     if (decision !== "approved" && decision !== "rejected") {
       return { success: false, message: "Choose approve or reject to continue." };
     }
 
-    const visitor = visitorsRef.current.find((item) => item.id === visitorId);
+    const visitor = getVisitorRecordsSnapshot()?.find((item) => item.id === visitorId);
 
     if (!visitor || visitor.status !== "pending") {
       return {
@@ -42,21 +85,18 @@ export function VisitorProvider({ children }) {
       };
     }
 
-    const updatedVisitor = {
-      ...visitor,
+    return updateVisitor(visitorId, {
       status: decision,
       ...(decision === "approved" ? { qrToken: uuidv4() } : {}),
-    };
-    const nextVisitors = visitorsRef.current.map((item) =>
-      item.id === visitorId ? updatedVisitor : item,
-    );
-
-    commitVisitors(nextVisitors);
-    return { success: true, visitor: updatedVisitor };
+    });
   }
 
   function checkInVisitor(visitorId) {
-    const visitor = visitorsRef.current.find((item) => item.id === visitorId);
+    if (!isLoaded) {
+      return { success: false, message: "Visitor records are still loading." };
+    }
+
+    const visitor = getVisitorRecordsSnapshot()?.find((item) => item.id === visitorId);
 
     if (!visitor) {
       return { success: false, message: "Visitor record could not be found." };
@@ -73,17 +113,17 @@ export function VisitorProvider({ children }) {
       };
     }
 
-    const checkInTime = new Date().toISOString();
-    const updatedVisitor = { ...visitor, status: "inside", checkInTime };
-    const nextVisitors = visitorsRef.current.map((item) =>
-      item.id === visitorId ? updatedVisitor : item,
-    );
-
-    commitVisitors(nextVisitors);
-    return { success: true, visitor: updatedVisitor };
+    return updateVisitor(visitorId, {
+      status: "inside",
+      checkInTime: new Date().toISOString(),
+    });
   }
 
   function checkOutVisitor(visitorId) {
+    if (!isLoaded) {
+      return { success: false, message: "Visitor records are still loading." };
+    }
+
     const visitor = visitorsRef.current.find((item) => item.id === visitorId);
 
     if (!visitor) {
@@ -101,27 +141,31 @@ export function VisitorProvider({ children }) {
       };
     }
 
-    const checkOutTime = new Date().toISOString();
-    const updatedVisitor = { ...visitor, status: "completed", checkOutTime };
-    const nextVisitors = visitorsRef.current.map((item) =>
-      item.id === visitorId ? updatedVisitor : item,
-    );
-
-    commitVisitors(nextVisitors);
-    return { success: true, visitor: updatedVisitor };
+    return updateVisitor(visitorId, {
+      status: "completed",
+      checkOutTime: new Date().toISOString(),
+    });
   }
 
   return (
     <VisitorContext.Provider
       value={{
-        visitors,
+        visitors: currentVisitors,
+        isLoaded,
         addVisitor,
+        updateVisitor,
         resolveApproval,
         checkInVisitor,
         checkOutVisitor,
       }}
     >
-      {children}
+      {isLoaded ? (
+        children
+      ) : (
+        <div className="visitor-data-loading" role="status" aria-live="polite">
+          Loading visitor records...
+        </div>
+      )}
     </VisitorContext.Provider>
   );
 }

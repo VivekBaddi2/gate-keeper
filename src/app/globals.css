@@ -187,6 +187,14 @@ button {
   flex: 1;
 }
 
+.visitor-data-loading {
+  display: grid;
+  min-height: 280px;
+  place-items: center;
+  color: #78878d;
+  font-size: 12px;
+}
+
 .topbar {
   position: sticky;
   z-index: 5;

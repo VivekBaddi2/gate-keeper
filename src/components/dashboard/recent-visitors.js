@@ -1,8 +1,4 @@
-const statusLabels = {
-  inside: "Inside",
-  completed: "Completed",
-  pending: "Pending",
-};
+import StatusBadge from "@/components/visitors/status-badge";
 
 function getInitials(name) {
   return name
@@ -49,12 +45,7 @@ export default function RecentVisitors({ visitors }) {
                 <td>{visitor.purpose}</td>
                 <td>{visitor.host}</td>
                 <td className="entry-time">{visitor.entryTime}</td>
-                <td>
-                  <span className={`status-badge status-${visitor.status}`}>
-                    <span aria-hidden="true" />
-                    {statusLabels[visitor.status]}
-                  </span>
-                </td>
+                <td><StatusBadge status={visitor.status} /></td>
               </tr>
             ))}
           </tbody>

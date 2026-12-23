@@ -1,4 +1,4 @@
-import { Eye } from "lucide-react";
+import { ArrowDownToLine, ArrowUpFromLine, Eye } from "lucide-react";
 import StatusBadge from "@/components/visitors/status-badge";
 
 function formatVisitorId(id) {
@@ -20,7 +20,12 @@ function formatVisitDate(visitor) {
   }).format(new Date(`${visitor.visitDate}T00:00:00`));
 }
 
-export default function VisitorTable({ visitors, onSelectVisitor }) {
+export default function VisitorTable({
+  visitors,
+  onSelectVisitor,
+  onCheckIn,
+  onCheckOut,
+}) {
   if (visitors.length === 0) {
     return (
       <div className="visitor-empty-state">
@@ -64,15 +69,40 @@ export default function VisitorTable({ visitors, onSelectVisitor }) {
               <td>{formatVisitDate(visitor)}</td>
               <td><StatusBadge status={visitor.status} /></td>
               <td>
-                <button
-                  className="table-icon-button"
-                  type="button"
-                  aria-label={`View details for ${visitor.name}`}
-                  title="View details"
-                  onClick={() => onSelectVisitor(visitor)}
-                >
-                  <Eye aria-hidden="true" />
-                </button>
+                <div className="visitor-row-actions">
+                  {visitor.status === "approved" && (
+                    <button
+                      className="visitor-row-action visitor-check-in"
+                      type="button"
+                      onClick={() => onCheckIn(visitor)}
+                    >
+                      <ArrowDownToLine aria-hidden="true" />
+                      Check In
+                    </button>
+                  )}
+                  {visitor.status === "inside" && (
+                    <button
+                      className="visitor-row-action visitor-check-out"
+                      type="button"
+                      onClick={() => onCheckOut(visitor)}
+                    >
+                      <ArrowUpFromLine aria-hidden="true" />
+                      Check Out
+                    </button>
+                  )}
+                  {visitor.status === "completed" && (
+                    <span className="visitor-action-complete">Visit complete</span>
+                  )}
+                  <button
+                    className="table-icon-button"
+                    type="button"
+                    aria-label={`View details for ${visitor.name}`}
+                    title="View details"
+                    onClick={() => onSelectVisitor(visitor)}
+                  >
+                    <Eye aria-hidden="true" />
+                  </button>
+                </div>
               </td>
             </tr>
           ))}

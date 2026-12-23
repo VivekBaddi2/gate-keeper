@@ -15,6 +15,15 @@ function formatVisitDate(visitor) {
   }).format(new Date(`${visitor.visitDate}T00:00:00`));
 }
 
+function formatTimestamp(timestamp, fallback = "Not recorded") {
+  if (!timestamp) return fallback;
+
+  return new Intl.DateTimeFormat("en", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(timestamp));
+}
+
 export default function VisitorDetails({ visitor, onClose }) {
   return (
     <div className="visitor-modal-backdrop" onMouseDown={(event) => {
@@ -50,7 +59,8 @@ export default function VisitorDetails({ visitor, onClose }) {
           <div><dt>Purpose</dt><dd>{visitor.purpose}</dd></div>
           <div><dt>Host</dt><dd>{visitor.host}</dd></div>
           <div><dt>Expected visit date</dt><dd>{formatVisitDate(visitor)}</dd></div>
-          <div><dt>Entry time</dt><dd>{visitor.entryTime || "Not recorded"}</dd></div>
+          <div><dt>Check-in time</dt><dd>{formatTimestamp(visitor.checkInTime, visitor.entryTime)}</dd></div>
+          <div><dt>Check-out time</dt><dd>{formatTimestamp(visitor.checkOutTime)}</dd></div>
         </dl>
         <div className="visitor-details-actions">
           <button className="secondary-action" type="button" onClick={onClose}>

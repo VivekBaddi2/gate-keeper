@@ -55,8 +55,72 @@ export function VisitorProvider({ children }) {
     return { success: true, visitor: updatedVisitor };
   }
 
+  function checkInVisitor(visitorId) {
+    const visitor = visitorsRef.current.find((item) => item.id === visitorId);
+
+    if (!visitor) {
+      return { success: false, message: "Visitor record could not be found." };
+    }
+
+    if (visitor.status === "inside" || visitor.checkInTime) {
+      return { success: false, message: "This visitor has already checked in." };
+    }
+
+    if (visitor.status !== "approved") {
+      return {
+        success: false,
+        message: "Only approved visitors can check in.",
+      };
+    }
+
+    const checkInTime = new Date().toISOString();
+    const updatedVisitor = { ...visitor, status: "inside", checkInTime };
+    const nextVisitors = visitorsRef.current.map((item) =>
+      item.id === visitorId ? updatedVisitor : item,
+    );
+
+    commitVisitors(nextVisitors);
+    return { success: true, visitor: updatedVisitor };
+  }
+
+  function checkOutVisitor(visitorId) {
+    const visitor = visitorsRef.current.find((item) => item.id === visitorId);
+
+    if (!visitor) {
+      return { success: false, message: "Visitor record could not be found." };
+    }
+
+    if (visitor.status === "completed" || visitor.checkOutTime) {
+      return { success: false, message: "This visitor has already checked out." };
+    }
+
+    if (visitor.status !== "inside") {
+      return {
+        success: false,
+        message: "Only visitors currently inside can check out.",
+      };
+    }
+
+    const checkOutTime = new Date().toISOString();
+    const updatedVisitor = { ...visitor, status: "completed", checkOutTime };
+    const nextVisitors = visitorsRef.current.map((item) =>
+      item.id === visitorId ? updatedVisitor : item,
+    );
+
+    commitVisitors(nextVisitors);
+    return { success: true, visitor: updatedVisitor };
+  }
+
   return (
-    <VisitorContext.Provider value={{ visitors, addVisitor, resolveApproval }}>
+    <VisitorContext.Provider
+      value={{
+        visitors,
+        addVisitor,
+        resolveApproval,
+        checkInVisitor,
+        checkOutVisitor,
+      }}
+    >
       {children}
     </VisitorContext.Provider>
   );

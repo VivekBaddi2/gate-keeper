@@ -8,11 +8,12 @@ import VisitorTable from "@/components/visitors/visitor-table";
 import { useVisitorState } from "@/context/visitor-context";
 
 export default function VisitorsPage() {
-  const { visitors, addVisitor } = useVisitorState();
+  const { visitors, addVisitor, checkInVisitor, checkOutVisitor } = useVisitorState();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedVisitor, setSelectedVisitor] = useState(null);
+  const [actionFeedback, setActionFeedback] = useState(null);
 
   useEffect(() => {
     if (!isFormOpen && !selectedVisitor) return undefined;
@@ -47,6 +48,24 @@ export default function VisitorsPage() {
     setIsFormOpen(false);
   }
 
+  function handleVisitorAction(visitor, action) {
+    const result =
+      action === "check-in"
+        ? checkInVisitor(visitor.id)
+        : checkOutVisitor(visitor.id);
+
+    setActionFeedback({
+      type: result.success ? "success" : "error",
+      message: result.success
+        ? `${visitor.name} ${action === "check-in" ? "checked in" : "checked out"} at ${new Date(
+            action === "check-in"
+              ? result.visitor.checkInTime
+              : result.visitor.checkOutTime,
+          ).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.`
+        : result.message,
+    });
+  }
+
   return (
     <div className="visitors-page">
       <div className="visitors-page-heading">
@@ -63,6 +82,24 @@ export default function VisitorsPage() {
           Add Visitor
         </button>
       </div>
+
+      {actionFeedback && (
+        <div
+          className={`visitor-action-feedback visitor-action-feedback-${actionFeedback.type}`}
+          role={actionFeedback.type === "error" ? "alert" : "status"}
+          aria-live="polite"
+        >
+          <span aria-hidden="true" />
+          {actionFeedback.message}
+          <button
+            type="button"
+            aria-label="Dismiss message"
+            onClick={() => setActionFeedback(null)}
+          >
+            ×
+          </button>
+        </div>
+      )}
 
       <section className="visitor-directory dashboard-panel">
         <div className="visitor-directory-toolbar">
@@ -105,6 +142,8 @@ export default function VisitorsPage() {
         <VisitorTable
           visitors={filteredVisitors}
           onSelectVisitor={setSelectedVisitor}
+          onCheckIn={(visitor) => handleVisitorAction(visitor, "check-in")}
+          onCheckOut={(visitor) => handleVisitorAction(visitor, "check-out")}
         />
       </section>
 

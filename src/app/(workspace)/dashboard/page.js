@@ -1,3 +1,5 @@
+"use client";
+
 import {
   BadgeCheck,
   Clock3,
@@ -8,9 +10,11 @@ import KpiCard from "@/components/dashboard/kpi-card";
 import PendingApprovals from "@/components/dashboard/pending-approvals";
 import RecentVisitors from "@/components/dashboard/recent-visitors";
 import VisitorActivityChart from "@/components/dashboard/visitor-activity-chart";
-import { visitorActivity, visitors } from "@/data/visitor-samples";
+import { useVisitorState } from "@/context/visitor-context";
+import { visitorActivity } from "@/data/visitor-samples";
 
 export default function DashboardPage() {
+  const { visitors } = useVisitorState();
   const todayVisitors = visitors.filter((visitor) => visitor.visitDay === "today");
   const currentlyInside = todayVisitors.filter(
     (visitor) => visitor.status === "inside",

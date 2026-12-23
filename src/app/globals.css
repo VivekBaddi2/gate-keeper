@@ -991,6 +991,103 @@ button {
   font-size: 10px;
 }
 
+.visitor-action-feedback {
+  display: flex;
+  min-height: 39px;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+.visitor-action-feedback > span {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.visitor-action-feedback-success {
+  color: #32735e;
+  background: #edf7f1;
+  border-color: #d7ecdf;
+}
+
+.visitor-action-feedback-error {
+  color: #9b5147;
+  background: #fbefed;
+  border-color: #f0d9d5;
+}
+
+.visitor-action-feedback button {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  place-items: center;
+  margin-left: auto;
+  color: currentColor;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.visitor-action-feedback button:hover { background: rgba(0, 0, 0, 0.045); }
+
+.visitor-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.visitor-row-action {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.visitor-row-action svg {
+  width: 13px;
+  height: 13px;
+}
+
+.visitor-check-in {
+  color: #237b6d;
+  background: #eaf5f2;
+  border-color: #d6ebe6;
+}
+
+.visitor-check-in:hover { background: #dff0ec; }
+
+.visitor-check-out {
+  color: #526e87;
+  background: #edf2f7;
+  border-color: #dce5ed;
+}
+
+.visitor-check-out:hover { background: #e4edf4; }
+
+.visitor-action-complete {
+  color: #849197;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
 .visitor-modal-backdrop {
   position: fixed;
   z-index: 60;
@@ -1427,6 +1524,489 @@ button {
   margin: 6px 0 0;
   color: #87949a;
   font-size: 10px;
+}
+
+.gate-passes-page {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.gate-passes-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.gate-passes-page-heading h2 {
+  margin: 0;
+  color: #203138;
+  font-size: 21px;
+  font-weight: 620;
+  line-height: 1.3;
+}
+
+.gate-passes-page-heading p {
+  margin: 5px 0 0;
+  color: #77868c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.gate-pass-total {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  color: #50716e;
+  background: #edf6f4;
+  border: 1px solid #dcece8;
+  border-radius: 5px;
+  font-size: 10px;
+}
+
+.gate-pass-total svg {
+  width: 15px;
+  height: 15px;
+}
+
+.gate-pass-total strong {
+  color: #286f65;
+  font-size: 11px;
+}
+
+.gate-pass-list {
+  display: grid;
+  gap: 10px;
+}
+
+.gate-pass-list-item {
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 15px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.gate-pass-list-item:hover {
+  border-color: #cbdcdd;
+  box-shadow: 0 5px 14px rgba(28, 48, 55, 0.06);
+}
+
+.gate-pass-list-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  color: #27897b;
+  background: #e8f4f1;
+  border-radius: 6px;
+}
+
+.gate-pass-list-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.gate-pass-list-visitor {
+  min-width: 0;
+  flex: 1;
+}
+
+.gate-pass-list-visitor h3 {
+  overflow: hidden;
+  margin: 0;
+  color: #34464c;
+  font-size: 11px;
+  font-weight: 620;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gate-pass-list-visitor p {
+  overflow: hidden;
+  margin: 4px 0 0;
+  color: #839096;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gate-pass-list-date {
+  display: grid;
+  gap: 4px;
+  min-width: 95px;
+}
+
+.gate-pass-list-date span {
+  color: #89969b;
+  font-size: 9px;
+}
+
+.gate-pass-list-date strong {
+  color: #56686e;
+  font-size: 10px;
+  font-weight: 550;
+}
+
+.view-gate-pass-button,
+.print-pass-button {
+  display: inline-flex;
+  min-height: 33px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  color: #fff;
+  background: #218f81;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.view-gate-pass-button:hover,
+.print-pass-button:hover { background: #19786d; }
+
+.view-gate-pass-button svg,
+.print-pass-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.gate-pass-empty {
+  display: grid;
+  min-height: 280px;
+  align-content: center;
+  justify-items: center;
+  padding: 28px;
+  text-align: center;
+}
+
+.gate-pass-empty-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: #338d7e;
+  background: #e8f4f1;
+  border-radius: 50%;
+}
+
+.gate-pass-empty-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.gate-pass-empty h3 {
+  margin: 13px 0 0;
+  color: #33464c;
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.gate-pass-empty p {
+  max-width: 360px;
+  margin: 6px 0 0;
+  color: #87949a;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.gate-pass-backdrop {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  overflow-y: auto;
+  place-items: center;
+  padding: 24px;
+  background: rgba(15, 31, 37, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.gate-pass-dialog {
+  width: min(100%, 590px);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: #f3f6f7;
+  border: 1px solid rgba(226, 232, 233, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 18px 55px rgba(15, 31, 37, 0.22);
+}
+
+.gate-pass-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  background: #fff;
+  border-bottom: 1px solid #e6ecec;
+}
+
+.gate-pass-modal-actions .modal-eyebrow { margin-bottom: 3px; }
+
+.gate-pass-modal-actions h2 {
+  margin: 0;
+  color: #23363c;
+  font-size: 15px;
+  font-weight: 630;
+}
+
+.gate-pass-toolbar-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gate-pass-print-area {
+  width: 360px;
+  min-height: 525px;
+  margin: 18px auto;
+  overflow: hidden;
+  color: #24373d;
+  background: #fff;
+  border: 1px solid #e1e9e9;
+  border-radius: 7px;
+  box-shadow: 0 5px 18px rgba(28, 48, 55, 0.08);
+}
+
+.gate-pass-brand-bar {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  color: #fff;
+  background: #17323c;
+  border-bottom: 3px solid #24a696;
+}
+
+.gate-pass-brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  color: #fff;
+  background: #24a696;
+  border-radius: 7px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.gate-pass-brand-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.gate-pass-brand-copy strong,
+.gate-pass-brand-copy span { display: block; }
+
+.gate-pass-brand-copy strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.gate-pass-brand-copy span {
+  margin-top: 3px;
+  color: #b0c1c5;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.gate-pass-approval-mark .status-badge { font-size: 8px; }
+
+.gate-pass-visitor {
+  padding: 20px 20px 15px;
+  text-align: center;
+}
+
+.gate-pass-label {
+  margin: 0 0 7px;
+  color: #88979c;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 1.2px;
+}
+
+.gate-pass-visitor h3 {
+  margin: 0;
+  color: #20343a;
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.gate-pass-company {
+  margin: 5px 0 0;
+  color: #708187;
+  font-size: 11px;
+}
+
+.gate-pass-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 16px;
+  margin: 0 18px;
+  padding: 15px 0;
+  border-top: 1px solid #e9eeee;
+  border-bottom: 1px solid #e9eeee;
+}
+
+.gate-pass-field {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.gate-pass-field > span {
+  color: #849197;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 0.7px;
+}
+
+.gate-pass-field > strong {
+  overflow-wrap: anywhere;
+  color: #35494f;
+  font-size: 10px;
+  font-weight: 560;
+  line-height: 1.35;
+}
+
+.gate-pass-id { grid-column: 1 / -1; }
+.gate-pass-id > strong { font-family: var(--font-geist-mono), monospace; font-size: 9px; }
+
+.gate-pass-qr-section {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 14px 0 13px;
+}
+
+.gate-pass-qr-frame {
+  display: grid;
+  width: 164px;
+  height: 164px;
+  place-items: center;
+  background: #fff;
+  border: 1px solid #e7eded;
+  border-radius: 4px;
+}
+
+.gate-pass-qr-section p {
+  margin: 0;
+  color: #6c7d82;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 1px;
+}
+
+.gate-pass-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 18px;
+  padding: 11px 0 13px;
+  color: #829096;
+  border-top: 1px dashed #dfe7e7;
+  font-size: 8px;
+}
+
+@media (max-width: 760px) {
+  .gate-pass-list-item { flex-wrap: wrap; }
+  .gate-pass-list-date { margin-left: 51px; }
+  .gate-pass-list-item > .status-badge { margin-left: auto; }
+}
+
+@media (max-width: 520px) {
+  .gate-passes-page { gap: 16px; }
+  .gate-passes-page-heading { align-items: flex-start; }
+  .gate-passes-page-heading h2 { font-size: 19px; }
+  .gate-passes-page-heading p { max-width: 240px; font-size: 11px; }
+  .gate-pass-list-item { gap: 9px; padding: 11px; }
+  .gate-pass-list-date { min-width: 82px; margin-left: 0; }
+  .gate-pass-list-item > .status-badge { margin-left: 0; }
+  .view-gate-pass-button { margin-left: auto; }
+  .gate-pass-backdrop { align-items: start; padding: 12px; }
+  .gate-pass-dialog { max-height: calc(100vh - 24px); }
+  .gate-pass-print-area { width: min(360px, calc(100% - 24px)); min-height: auto; }
+  .gate-pass-brand-bar { padding-right: 12px; padding-left: 12px; }
+  .gate-pass-visitor { padding-right: 14px; padding-left: 14px; }
+  .gate-pass-fields { margin-right: 14px; margin-left: 14px; }
+  .gate-pass-footer { margin-right: 14px; margin-left: 14px; font-size: 7px; }
+}
+
+@page {
+  size: 90mm 140mm;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 90mm;
+    min-width: 90mm;
+    min-height: 140mm;
+    margin: 0 !important;
+    background: #fff !important;
+  }
+
+  body * { visibility: hidden !important; }
+
+  .gate-pass-backdrop {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    display: block !important;
+    width: 90mm !important;
+    min-height: 140mm !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
+  }
+
+  .gate-pass-dialog {
+    width: 90mm !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #fff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .gate-pass-modal-actions { display: none !important; }
+
+  .gate-pass-print-area,
+  .gate-pass-print-area * { visibility: visible !important; }
+
+  .gate-pass-print-area {
+    position: relative !important;
+    width: 90mm !important;
+    min-height: 140mm !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
 }
 
 @media (max-width: 760px) {

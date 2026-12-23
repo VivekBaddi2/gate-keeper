@@ -124,7 +124,7 @@ export function VisitorProvider({ children }) {
       return { success: false, message: "Visitor records are still loading." };
     }
 
-    const visitor = visitorsRef.current.find((item) => item.id === visitorId);
+    const visitor = getVisitorRecordsSnapshot()?.find((item) => item.id === visitorId);
 
     if (!visitor) {
       return { success: false, message: "Visitor record could not be found." };

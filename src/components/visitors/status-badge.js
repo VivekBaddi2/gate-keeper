@@ -2,6 +2,8 @@ const statusLabels = {
   inside: "Inside",
   completed: "Completed",
   pending: "Pending",
+  approved: "Approved",
+  rejected: "Rejected",
 };
 
 export default function StatusBadge({ status }) {

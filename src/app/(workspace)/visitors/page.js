@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { v4 as uuidv4 } from "uuid";
 import { Plus, Search, SlidersHorizontal } from "lucide-react";
 import VisitorDetails from "@/components/visitors/visitor-details";
 import VisitorForm from "@/components/visitors/visitor-form";
 import VisitorTable from "@/components/visitors/visitor-table";
-import { visitors as sampleVisitors } from "@/data/visitor-samples";
+import { useVisitorState } from "@/context/visitor-context";
 
 export default function VisitorsPage() {
-  const [visitors, setVisitors] = useState(sampleVisitors);
+  const { visitors, addVisitor } = useVisitorState();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -44,15 +43,7 @@ export default function VisitorsPage() {
   }, [visitors, search, statusFilter]);
 
   function handleAddVisitor(formValues) {
-    const newVisitor = {
-      ...formValues,
-      id: uuidv4(),
-      entryTime: "--",
-      visitDay: "today",
-      status: "pending",
-    };
-
-    setVisitors((currentVisitors) => [newVisitor, ...currentVisitors]);
+    addVisitor(formValues);
     setIsFormOpen(false);
   }
 
@@ -102,6 +93,8 @@ export default function VisitorsPage() {
               <option value="pending">Pending</option>
               <option value="inside">Inside</option>
               <option value="completed">Completed</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
             </select>
           </div>
           <span className="visitor-results-count">

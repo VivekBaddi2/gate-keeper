@@ -76,7 +76,7 @@ export default function AppShell({ children }) {
         <div className="sidebar-status">
           <span className="status-indicator" aria-hidden="true" />
           <div className="status-copy">
-            <strong>North Plant</strong>
+            <strong>Tarihal Plant</strong>
             <span>Gatehouse workspace</span>
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -27,8 +27,22 @@ const navigationItems = [
 export default function AppShell({ children }) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const currentPage = navigationItems.find((item) => item.href === pathname);
   const pageTitle = currentPage?.label ?? "Overview";
+
+  useEffect(() => {
+    function handleEscape(event) {
+      if (event.key === "Escape") {
+        setNotificationsOpen(false);
+        setProfileOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
 
   return (
     <div className={`app-shell${sidebarOpen ? " sidebar-open" : ""}`}>
@@ -100,23 +114,54 @@ export default function AppShell({ children }) {
           </div>
 
           <div className="topbar-actions">
-            <button
-              className="notification-button"
-              type="button"
-              aria-label="Notifications"
-            >
-              <Bell aria-hidden="true" />
-              <span className="notification-dot" aria-hidden="true" />
-            </button>
+            <div className="topbar-popover-wrap">
+              <button
+                className="notification-button"
+                type="button"
+                aria-label="Notifications"
+                aria-expanded={notificationsOpen}
+                onClick={() => {
+                  setNotificationsOpen((open) => !open);
+                  setProfileOpen(false);
+                }}
+              >
+                <Bell aria-hidden="true" />
+                <span className="notification-dot" aria-hidden="true" />
+              </button>
+              {notificationsOpen && (
+                <div className="topbar-popover" role="status">
+                  <strong>Notifications</strong>
+                  <p>No unresolved alerts.</p>
+                </div>
+              )}
+            </div>
             <span className="profile-divider" aria-hidden="true" />
-            <button className="profile-button" type="button" aria-label="User profile">
-              <span className="avatar" aria-hidden="true">GK</span>
-              <span className="profile-copy">
-                <strong>Security team</strong>
-                <span>Gatehouse</span>
-              </span>
-              <ChevronDown className="profile-chevron" aria-hidden="true" />
-            </button>
+            <div className="topbar-popover-wrap">
+              <button
+                className="profile-button"
+                type="button"
+                aria-label="User profile"
+                aria-expanded={profileOpen}
+                onClick={() => {
+                  setProfileOpen((open) => !open);
+                  setNotificationsOpen(false);
+                }}
+              >
+                <span className="avatar" aria-hidden="true">GK</span>
+                <span className="profile-copy">
+                  <strong>Security team</strong>
+                  <span>Gatehouse</span>
+                </span>
+                <ChevronDown className="profile-chevron" aria-hidden="true" />
+              </button>
+              {profileOpen && (
+                <div className="topbar-popover profile-popover">
+                  <strong>Security team</strong>
+                  <p>Tarihal Plant · Gatehouse</p>
+                  <span>Prototype account</span>
+                </div>
+              )}
+            </div>
           </div>
         </header>
 

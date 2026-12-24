@@ -62,8 +62,6 @@ export default function VisitorForm({ onClose, onSubmit }) {
               name="phone"
               type="tel"
               inputMode="tel"
-              pattern="[+]?[0-9(). -]{7,20}"
-              title="Enter a phone number with 7 to 20 digits or common phone characters."
               required
             />
           </label>
